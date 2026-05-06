@@ -28,6 +28,7 @@ fun MatchResultScreen(
     modifier: Modifier = Modifier,
     onNewGameClick: () -> Unit
 ) {
+    // Define a mensagem final de acordo com a regra de negócio da partida.
     val resultMessage = when {
         scoreA > scoreB -> "$teamA venceu!"
         scoreB > scoreA -> "$teamB venceu!"

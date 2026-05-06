@@ -35,12 +35,15 @@ fun MatchConfigScreen(
     modifier: Modifier = Modifier,
     onSeeResultClick: (String, String, Int, Int) -> Unit
 ) {
+    // Estados dos nomes dos times. O rememberSaveable preserva os valores na rotação da tela.
     var teamA by rememberSaveable { mutableStateOf("") }
     var teamB by rememberSaveable { mutableStateOf("") }
 
+    // Os gols são armazenados como texto para facilitar o uso com OutlinedTextField.
     var scoreA by rememberSaveable { mutableStateOf("") }
     var scoreB by rememberSaveable { mutableStateOf("") }
 
+    // Controla quando as mensagens de erro devem aparecer.
     var showErrors by rememberSaveable { mutableStateOf(false) }
 
     val isTeamAError = showErrors && teamA.isBlank()
@@ -65,7 +68,9 @@ fun MatchConfigScreen(
                     top = 56.dp,
                     bottom = 24.dp
                 )
+                // Permite rolar a tela caso o teclado ou uma tela menor esconda os campos.
                 .verticalScroll(rememberScrollState())
+                // Adiciona espaço quando o teclado virtual está aberto.
                 .imePadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -112,6 +117,7 @@ fun MatchConfigScreen(
             OutlinedTextField(
                 value = scoreA,
                 onValueChange = { value ->
+                    // Permite apenas números no campo de gols.
                     if (value.all { it.isDigit() }) {
                         scoreA = value
                     }
@@ -133,6 +139,7 @@ fun MatchConfigScreen(
             OutlinedTextField(
                 value = scoreB,
                 onValueChange = { value ->
+                    // Permite apenas números no campo de gols.
                     if (value.all { it.isDigit() }) {
                         scoreB = value
                     }
@@ -159,6 +166,7 @@ fun MatchConfigScreen(
                     val validScoreA = scoreA.toIntOrNull()
                     val validScoreB = scoreB.toIntOrNull()
 
+                    // Valida todos os campos antes de permitir a navegação para o resumo.
                     val isValid =
                         teamA.isNotBlank() &&
                                 teamB.isNotBlank() &&
@@ -201,7 +209,7 @@ fun MatchConfigScreenPreview() {
 fun MatchConfigScreenDarkPreview() {
     SoccerScoreTheme {
         MatchConfigScreen(
-            onSeeResultClick = {_,_,_,_, ->}
+            onSeeResultClick = { _, _, _, _ -> }
         )
     }
 }

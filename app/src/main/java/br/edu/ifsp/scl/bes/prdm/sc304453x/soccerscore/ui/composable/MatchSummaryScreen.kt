@@ -53,6 +53,7 @@ fun MatchSummaryScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
+            // Exibe o confronto entre os dois times informados na tela inicial.
             Text(
                 text = "$teamA x $teamB",
                 fontSize = 22.sp,
@@ -61,6 +62,7 @@ fun MatchSummaryScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Exibe o placar informado pelo usuário.
             Text(
                 text = "$scoreA x $scoreB",
                 fontSize = 36.sp,

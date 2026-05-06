@@ -12,6 +12,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SoccerScoreTheme {
+                // Composable principal responsável por controlar a navegação entre as telas.
                 SoccerScoreNavHost()
             }
         }
